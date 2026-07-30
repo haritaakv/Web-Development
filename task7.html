@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Title displayed on the browser tab -->
+    <title>Task 7 - JavaScript Dialogue Box</title>
+</head>
+
+<body>
+
+    <!-- Main heading -->
+    <h1>Task Deletion Confirmation &amp; Feedback</h1>
+
+    <!-- Button used to start the deletion process -->
+    <button onclick="deleteTask()">Delete Task</button>
+
+    <!-- The result message will appear here -->
+    <p id="result"></p>
+
+    <script>
+        // This function runs when the Delete Task button is clicked
+        function deleteTask() {
+
+            // Display a warning message
+            alert("You are about to delete the task.");
+
+            // Ask the user to confirm the deletion
+            var confirmation = confirm(
+                "Are you sure you want to delete this task?"
+            );
+
+            // Check whether the user clicked OK
+            if (confirmation == true) {
+
+                // Ask the user to enter a reason
+                var reason = prompt(
+                    "Please enter the reason for deleting the task:"
+                );
+
+                // Check whether the user entered a reason
+                if (reason != null && reason != "") {
+                    document.getElementById("result").innerHTML =
+                        "Task deleted successfully. Reason: " + reason;
+                } else {
+                    // Display this message if the prompt was cancelled or empty
+                    document.getElementById("result").innerHTML =
+                        "Task deleted without a reason.";
+                }
+
+            } else {
+                // Display this message if confirmation was cancelled
+                document.getElementById("result").innerHTML =
+                    "Task deletion cancelled.";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
